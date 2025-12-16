@@ -1,0 +1,72 @@
+.container{
+    width: 100%;
+    margin: 0;
+    background-color: rgb(251, 255, 216);
+}
+.texto-menor {
+    font-size: 13px;
+}
+.img-cont {
+    object-fit: cover; /* Ajusta o corte da imagem */
+    object-position: center; /* Centraliza a área visível */
+    width: 100%; /* Largura total do container */
+    height: 100%; /* Altura definida pelo container */
+}
+.card {
+    position: relative;
+    overflow: hidden; /* Oculta a parte que ultrapassa os limites do card */
+    height: 200px; /* Define a altura visível da imagem */
+}
+
+.h2{
+    margin-left:12%;
+    width: 75%;
+    background-color: #e6f5d5;
+        font-family: "Bebas Neue", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+
+  .navbar {
+    background-color: #222;
+    color:beige;
+  }
+
+  .navbar .nav-link{
+    color: #fff;
+    transition: color 0.3s;
+  }
+  .navbar .nav-link:hover {
+    color: #f5d5e7;
+  }
+
+  .carousel-inner img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+  }
+
+  .card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal;  }
+
+  .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .divs-facilidades {
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    transition: background-color 0.3s;
+  }
+
+  .divs-facilidades:hover {
+    background-color: #f5d5e7;
+  }
+ 

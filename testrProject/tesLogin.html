@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Tela de Login e Senha</title>
+    <!-- Criamos estilos para tela usando CSS -->
+    <!-- Centralizar formulário na Tela -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffe0a7; /* Mantém a cor de fundo */
+    background-image: url('fundocafe2.png'); /* Caminho para sua imagem */
+    background-size: cover; /* Ajusta a imagem para cobrir toda a área */
+    background-position: center; /* Centraliza a imagem */
+    background-repeat: no-repeat; /* Evita que a imagem se repita */
+}
+
+.container {
+    width: 100%;
+    height: 75vh;
+    display: flex;
+    flex-direction: row;
+    box-shadow: 0 4px 10px rgb(233, 226, 197);
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+.form-image {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #3d210ad7;
+    padding: 2rem;
+}
+
+.form-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+}
+
+.form {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 2rem;
+    background-color: #faeffc;
+}
+
+.form-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.form-header h1 {
+    margin-top: 27px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-header h1::after {
+    content: '';
+    display: block;
+    width: 9rem;
+    height: 0.3rem;
+    background-color: #3b2623;
+    margin: 0.5rem auto;
+    border-radius: 10px;
+}
+
+.input-group {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.input-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.input-box label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #000000c0;
+}
+
+.input-box input {
+    margin: 0.6rem 0;
+    padding: 0.8rem 1.2rem;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 1px 1px 6px #000000;
+}
+
+.input-box input:focus {
+    border-color: #3b2623;
+}
+
+.input-box input:hover {
+    background-color: #eeeeee75;
+}
+
+.input-box input:focus-visible {
+    outline: 1px solid #51ac08;
+}
+
+.input-box input::placeholder {
+    color: #000000be;
+}
+
+.continue-button {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.continue-button button {
+    width: 100%;
+    max-width: 200px;
+    padding: 10px;
+    background-color: #48724f;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.continue-button button:hover {
+    background-color: #4ab64a;
+}
+
+.register-link {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.register-link p {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.register-link a {
+    color: #533a28;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 1080px) {
+    .form-image {
+        display: none;
+    }
+    .container {
+        width: 50%;
+    }
+    .form {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        width: 90%;
+        height: auto;
+    }
+}
+    </style>
+</head>
+<body>
+    <!--Criamos um container div ("conteudo") junto com formulário para login e senha -->
+    <div id = "conteudo">
+
+    <div class="container">
+        <div class="form-image">
+            <img src="assets/img/undraw_coffee_with_friends_3cbj.svg" alt="Login Image">
+        </div>
+        <div class="form">
+            <form action="#" method="post">
+                <div class="form-header">
+                    <div class="title">
+                        <h1>Login</h1>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <div class="input-box">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" required placeholder="Digite seu e-mail">
+                    </div>
+                    <div class="input-box">
+                        <label for="senha">Senha:</label>
+                        <input type="password" id="senha" name="senha" required placeholder="Digite sua senha">
+                    </div>
+                </div>
+                <div class="continue-button">
+                    <button type="submit">Entrar</button>
+                </div>
+                <div class="register-link">
+                    <p>Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>   
+    <!-- Iniciamos a Programação em javaScript -->
+    <script type = "text/javascript">
+        var perfil=""; //inicializar com valor = " "
+        //Um subprograma para buscar login e senha no BD 
+        function buscar(event, form){
+            //Este comando é para prevenir o cancelamento do evanto
+            event.preventDefault();
+            //variáveis para obter os dados digitados
+            const login  = document.form1.txtLogin.value;
+            const senha  = document.form1.txtSenha.value;
+              
+            //uma lista para armazenar conjunto de dados obtidos em formato JSON
+            const dados = { 
+                login: login,
+                senha: senha
+            };
+            //uma lista para dados de configuração
+            const options = {
+                method: 'POST', //método 'post': para enviar os dados
+                headers: {
+                'Content-Type': 'application/json',            
+                },
+                body: JSON.stringify(dados), //formato JSON linear
+            };
+
+            if (login != "" && senha != "") { //se os valores não são vazios 
+                    // caminho de acesso ao login da sua maquinha          
+                     const URL = 'http://localhost/api_CRUD/api/Login';                      
+                     fetch(URL , options)//comunicar com BD e realizar a operação de acordo com método definido
+                        .then(resp => resp.json())                                    
+                        .then(data => mostrarResposta(data))
+                        .catch(erro => console.log(erro));            
+            }
+        }
+        //Uma função (subprograma) para avalidar login & senha e mostrar os resultados
+        function mostrarResposta(data){
+            console.log(data) ;       
+            if(data.status == "error"){ // se não encontrou o login
+                document.getElementById("mensagem").textContent =  data.information ;     
+            } else {
+                perfil = data.information.perfil ; // pega o perfil que retornou do Banco de Dados                
+                //O método .includes é para verificar se contem a palavra 'adm'
+                if (perfil.toLowerCase().includes("adm")){ 
+                    location.href = "listaAll.html";                    
+                }
+                else 
+                    location.href = "listaSec.html"; 
+            }
+        }
+    </script>
+</body>
+</html>

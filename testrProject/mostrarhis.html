@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórias - Histório</title>
+  <link rel="stylesheet" href="assets/css/stylemostra.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container" id="container">
+    <header>
+      <h1>📖 Histórias Salvas 📖</h1>
+      <p>Explore as histórias compartilhadas por outros usuários.</p>
+    </header>
+    <main>
+      <div id="stories-container">
+        <!-- A tabela será inserida aqui -->
+      </div>
+    </main>
+    <footer>
+      <p>© 2024 Histório. Histórias que inspiram e conectam. ☕</p>
+    </footer>
+  </div>
+
+  <script type="text/javascript">
+    const URL = 'http://localhost/memoryscoffe/api/historias/';
+
+    // Fetch para obter histórias
+    fetch(URL, { method: 'GET' })
+      .then((resp) => resp.json())
+      .then((data) => mostrarResposta(data))
+      .catch((erro) => console.error('Erro ao buscar histórias:', erro));
+
+    function mostrarResposta(data) {
+      console.log(data);
+
+      if (data.status === "error" || !data.historias || data.historias.length === 0) {
+        alert("Nenhuma história encontrada.");
+        return;
+      }
+
+      criarTabela(data.historias); // Atualize o nome da propriedade conforme o retorno real da API
+    }
+
+    function criarTabela(conteudo) {
+      // Criação da tabela
+      const tabela = document.createElement("table");
+      tabela.setAttribute("border", "1");
+      tabela.style.width = "100%";
+      tabela.style.borderCollapse = "collapse";
+
+      const cabecalho = document.createElement("thead");
+      const corpo = document.createElement("tbody");
+
+      // Cabeçalho
+      const trCabecalho = document.createElement("tr");
+      ["ID", "Nome do Café", "História"].forEach((text) => {
+        const th = document.createElement("th");
+        th.style.padding = "10px";
+        th.style.backgroundColor = "#f4a261";
+        th.style.color = "white";
+        th.style.textAlign = "left";
+        th.textContent = text;
+        trCabecalho.appendChild(th);
+      });
+      cabecalho.appendChild(trCabecalho);
+
+      // Corpo da tabela
+      conteudo.forEach((item) => {
+        const tr = document.createElement("tr");
+
+        ["id", "nome_cafe", "historia"].forEach((key) => {
+          const td = document.createElement("td");
+          td.style.padding = "10px";
+          td.textContent = item[key] || "N/A"; // Insira "N/A" se o campo estiver vazio
+          tr.appendChild(td);
+        });
+
+        corpo.appendChild(tr);
+      });
+
+      tabela.appendChild(cabecalho);
+      tabela.appendChild(corpo);
+
+      // Adiciona tabela ao container
+      const storiesContainer = document.getElementById("stories-container");
+      storiesContainer.innerHTML = ""; // Limpa o conteúdo antes de adicionar a tabela
+      storiesContainer.appendChild(tabela);
+    }
+  </script>
+</body>
+</html>

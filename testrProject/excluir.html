@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tela de Exclusão</title>
+</head>
+<body>
+    <form name="Excluir">
+        <h2>Excluir dados através da API:</h2>
+        
+        <label for="numid">ID:</label><br/>
+        <input type="number" name="numid" id="numid"><br/><br/>
+        
+        <label for="txtnome_cafe">Nome do Café:</label><br/>
+        <input type="text" name="txtnome_cafe" id="txtnome_cafe" readonly><br/><br/>
+        
+        
+        <input type="button" name="btBuscar" value="Buscar" onclick="buscar(event)">
+        <input type="button" name="btExcluir" value="Excluir" onclick="excluir(event)">
+    </form>
+
+    <script type="text/javascript">
+        const API_URL = 'http://localhost/memoryscoffe/api/historias/';
+
+        function buscar(event) {
+            event.preventDefault();
+            const id = document.Excluir.numid.value;
+
+            if (!id) {
+                alert('Por favor, insira o ID para buscar.');
+                return;
+            }
+
+            fetch(`${API_URL}${id}`, { method: 'GET' })
+                .then(resp => resp.json())
+                .then(data => mostrarResposta(data))
+                .catch(err => console.error('Erro ao buscar:', err));
+        }
+
+        function excluir(event) {
+            event.preventDefault();
+            const id = document.Excluir.numid.value;
+
+            if (!id) {
+                alert('Por favor, insira o ID para excluir.');
+                return;
+            }
+
+            fetch(`${API_URL}${id}`, { method: 'DELETE' })
+                .then(resp => resp.json())
+                .then(data => mostrarRespostaDelete(data))
+                .catch(err => console.error('Erro ao excluir:', err));
+        }
+
+        function mostrarResposta(data) {
+            console.log(data);
+            if (data.status !== 'success') {
+                alert('História não encontrada.');
+            } else {
+                document.Excluir.txtnome_cafe.value = data.information.nome_cafe;
+                document.Excluir.txthistoria.value = data.information.historia;
+            }
+        }
+
+        function mostrarRespostaDelete(data) {
+            console.log(data);
+            if (data.status === 'success') {
+                alert('História excluída com sucesso.');
+                document.Excluir.numid.value = '';
+                document.Excluir.txtnome_cafe.value = '';
+                document.Excluir.txthistoria.value = '';
+            } else {
+                alert('Erro ao excluir a história.');
+            }
+        }
+    </script>
+</body>
+</html>

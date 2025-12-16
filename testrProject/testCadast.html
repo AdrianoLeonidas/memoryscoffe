@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffe0a7; /* Mantém a cor de fundo */
+    background-image: url('fundocafe3.webp'); /* Caminho para sua imagem */
+    background-size: cover; /* Ajusta a imagem para cobrir toda a área */
+    background-position: center; /* Centraliza a imagem */
+    background-repeat: no-repeat; /* Evita que a imagem se repita */
+}
+
+.container {
+    width: 80%;
+    height: 83vh;
+    display: flex;
+    flex-direction: row;
+    box-shadow: 0 4px 10px rgb(233, 226, 197);
+    background-color: #ffffff;
+    border-radius: 10px;
+}
+
+.form-image {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #678a47d7;
+    padding: 2rem;
+}
+
+.form-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+}
+
+.form {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 2rem;
+    background-color: #faeffc;
+}
+
+.form-header {
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.form-header h1 {
+    margin-top: 27px;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-header h1::after {
+    content: '';
+    display: block;
+    width: 9rem;
+    height: 0.3rem;
+    background-color: #3b2623;
+    margin: 0.5rem auto;
+    border-radius: 10px;
+}
+
+.input-group {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.input-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.80rem;
+}
+
+.input-box label,.gender-title h6 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #000000c0;
+}
+
+.input-box input {
+    margin: 0.2rem 0;
+    padding: 0.4rem 1.2rem;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 1px 1px 6px #000000;
+}
+
+.input-box input:focus {
+    border-color: #3b2623;
+}
+
+.input-box input:hover {
+    background-color: #eeeeee75;
+}
+
+.input-box input:focus-visible {
+    outline: 1px solid #51ac08;
+}
+
+.input-box input::placeholder {
+    color: #000000be;
+}
+.gender-group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.20rem;
+    padding: 0 .5rem;
+}
+
+.gender-input {
+    display: flex;
+    align-items: center;
+}
+
+.gender-input input {
+    margin-right: 0.35rem;
+}
+
+.gender-input label {
+    font-size: 0.81rem;
+    font-weight: 600;
+    color: #000000c0;
+}
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Espaçamento entre os botões */
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.btn {
+    max-width: 150px;
+    width: 100%;
+    padding: 10px;
+    background-color: #48724f;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #4ab64a;
+}
+
+
+.register-link {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.register-link p {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.register-link a {
+    color: #533a28;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 1080px) {
+    .form-image {
+        display: none;
+    }
+    .container {
+        width: 50%;
+    }
+    .form {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        width: 90%;
+        height: auto;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-image">
+            <img src="assets/img/undraw_conversation_re_c26v.svg" alt="Cadastro">
+        </div>
+        <div class="form">    
+            <form name="Cadastro" id="formulario-cadastro">
+                <div class="form-header">
+                    <div class="title">
+                        <h1>Cadastre-se</h1>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <div class="input-box">
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome" name="txtnome" required>
+                    </div>
+                    <div class="input-box">
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="txtemail" required>
+                    </div>
+                    <div class="input-box">
+                        <label for="senha">Senha:</label>
+                        <input type="password" id="senha" name="txtsenha" required>
+                    </div>
+                    <div class="input-box">
+                        <label for="confirmar-senha">Confirmar Senha:</label>
+                        <input type="password" id="confirmar-senha" name="txtconfirmar-senha" required>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <input type = "button" name = "btSalvar" value = "Salvar" onclick = "salvar(event, this)"class="btn salvar">
+        <input type = "reset" value = "Limpar" class="btn salvar">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Criamos um formulário para o cadastro de alunos (inclusão de dados)-->
+   
+    <!--Iniciamos a programação em JavaScript -->
+    <script type = "text/JavaScript">
+      
+        //Criamos a função: salvar(event, this)
+        function salvar(event, form) {
+            event.preventDefault(); //para evitar o cancelamento do evento
+            //As variáveis para armazenar os dados digitados por usuário
+            const nome_usuario = document.Cadastro.txtnome.value;
+            const email_usuario = document.Cadastro.txtemail.value;
+            const senha_usuario = document.Cadastro.txtsenha.value;
+            const confirmar_senha_usuario = document.Cadastro.txtconfirmar-senha.value;
+
+            //Uma lista para armazenar o conjunto de dados obtidos em formato JSON
+            const dados = {
+                nome: nome_usuario,
+                email: email_usuario,
+                senha: senha_usuario,
+                confirmarSenha: confirmar_senha_usuario,
+                
+            };
+            //Uma lista para os dados de configuração
+            const options = {
+                method: 'POST', //o método 'post' é para enviar os dados
+                headers: {'Content-Type':'application/json',},
+                //O comando JSON.stringify(dados) converter o formato JSON para texto normal
+                body: JSON.stringify(dados),
+            };
+
+            if (nome_usuario != ""){
+                const URL = 'http://localhost/memoryscoffe/api/usuarios'; //endereço do api
+                fetch(URL, options)
+                    .then(resp => resp.json())
+                    .then(data => mostrarResposta(data))
+                    .catch(erro => console.log(erro));
+            }            
+        }
+        //Criamos a função: mostrarResposta(data)
+        function mostrarResposta(data) {
+    console.log(data); // Para depuração
+    if (data.status === "success") { // Certifique-se que a API retorna exatamente "success"
+        alert("Dados incluídos com sucesso!");
+    } else {
+        alert("Erro ao incluir os dados: " + data.message || "Desconhecido.");
+    }
+}
+    </script>    
+</body>
+</html>

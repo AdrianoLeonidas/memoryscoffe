@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escrever História - Histório</title>
+  <link rel="stylesheet" href="assets/css/stylehis.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✏️ Escrever uma História ✏️</h1>
+      <p>Compartilhe sua criatividade! Dê um nome ao café e conte sua história.</p>
+    </header>
+    <main>
+      <!-- Formulário -->
+      <form class="story-form" action="http://localhost/memoryscoffe/salvar_historia.php" method="POST">
+        <!-- Nome do Café -->
+        <div class="form-group">
+          <label for="cafe-name">Nome do Café:</label>
+          <input type="text" id="cafe-name" name="cafe-name" placeholder="Digite o nome do café..." required>
+        </div>
+
+        <!-- História -->
+        <div class="form-group">
+          <label for="story">Sua História:</label>
+          <textarea id="story" name="story" rows="8" placeholder="Escreva sua história aqui..." required></textarea>
+        </div>
+
+        <!-- Botão de Enviar -->
+        <button type="submit">Salvar História</button>
+      </form>
+    </main>
+    <footer>
+      <p>© 2024 Histório. As melhores histórias começam com café. ☕</p>
+    </footer>
+  </div>
+</body>
+</html>
+
